@@ -1,0 +1,8 @@
+# fichiers sources bruts (non utilisés par le site)
+new/
+slide/
+33.png
+TRANSITION .png
+media/_index.json
+_old.html
+*.tmp
