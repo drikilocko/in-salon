@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#070707">
 <title>In Salon — Beauty Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23070707%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-size=%2228%22 fill=%22%23e6cf9f%22 text-anchor=%22middle%22%3EIS%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/footer.webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/footer-m.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/braids1.webp?v=2" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/braids3.webp?v=2" media="(min-width:901px)">
+<link rel="preload" as="image" href="img/braids1-m.webp?v=2" media="(min-width:601px) and (max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/footer-m.webp" media="(max-width:600px)" fetchpriority="high">
 <style>
   /* polices hébergées sur le site (caractères latins), affichage immédiat avec police de secours */
   @font-face {
@@ -354,12 +356,14 @@
   .lb-layer{position:absolute;inset:0;overflow:hidden;will-change:transform;backface-visibility:hidden}
   .lb-layer img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;will-change:transform}
   .lb-panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,7,.35),transparent 22%,transparent 62%,rgba(7,7,7,.7))}
-  .hero{display:block}
-  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;display:block}
+  .hero-photo-wrap{display:none}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+  @media (max-width:600px){ .hero{display:block} .hero .lb-panel,.hero .lb-meta{display:none} .hero-photo-wrap{display:block} }
+  .hero .lb-panel::after{background:linear-gradient(180deg,rgba(7,7,7,.3),transparent 18%)}
+  @media (min-width:901px){ .hero .lb-panel::after{background:linear-gradient(180deg,rgba(7,7,7,.72) 0%,rgba(7,7,7,.38) 9%,rgba(7,7,7,.1) 18%,transparent 28%)} }
   /* haut : ombre douce pour que le menu reste lisible */
   .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(7,7,7,.7) 0%,rgba(7,7,7,.35) 35%,transparent 100%)}
-  @media (max-width:900px){ .hero-photo{object-position:50% 50%} }   /* grand écran : le menu reste lisible sur les photos claires */
   .hero::after{display:none}
   /* l'accueil reste collé ; la section 2 glisse par-dessus avec son ombre attachée à son bord haut */
   .hero.lookbook{position:sticky;top:0;z-index:0}
@@ -770,8 +774,14 @@
 </header>
 
 <div class="hero-wrap">
-<section class="hero lookbook" aria-label="In Salon">
-  <img class="hero-photo" src="img/footer.webp" srcset="img/footer-m.webp 700w, img/footer.webp 1100w" sizes="100vw" alt="In Salon — beauté" fetchpriority="high" decoding="async" width="1100" height="1555">
+<section class="hero lookbook" aria-roledescription="carrousel" aria-label="In Salon" data-imgs="img/braids1.webp?v=2,img/braids2.webp?v=2,img/braids3.webp?v=2,img/braids4.webp?v=2">
+  <div class="lb-panel p1"></div>
+  <div class="lb-panel p2"></div>
+  <div class="lb-meta" aria-hidden="true"><span><span class="cur">01</span> / <span class="tot">04</span></span><span class="lb-bar"><i></i></span></div>
+  <picture class="hero-photo-wrap">
+    <source media="(min-width:601px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <img class="hero-photo" src="img/footer-m.webp" alt="In Salon — beauté" fetchpriority="high" decoding="async" width="700" height="990">
+  </picture>
   <div class="hero-dim" aria-hidden="true"></div>
   <!-- Texte de l'accueil retiré pour le moment :
   <div class="hero-content">
@@ -1756,7 +1766,8 @@
 
   /* ===== Sliders (accueil + lookbook) : rideau haut→bas (gauche) et bas→haut (droite), toutes les 5 s =====
      Grand écran : 2 photos côte à côte (noir et blanc) ; téléphone : 1 photo en couleur. */
-  document.querySelectorAll('.lookbook[data-imgs]').forEach(sec=>{
+  const phoneMQ=matchMedia('(max-width:600px)');
+  const initSlider=sec=>{
     const wideNow=matchMedia('(min-width:901px)').matches;
     const IMGS=sec.dataset.imgs.split(',').map(u=>wideNow?u:u.replace(/(braids\d)\.webp/,'$1-m.webp'));   // téléphone : photos plus légères
     const panels=[...sec.querySelectorAll('.lb-panel')], cur=sec.querySelector('.cur'), bar=sec.querySelector('.lb-bar i');
@@ -1810,6 +1821,11 @@
     document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
     let wasWide=wide(); addEventListener('resize',()=>{if(wide()!==wasWide){wasWide=wide();panels.forEach(p=>p.innerHTML='');show(idx,true)}});
     show(0,true);
+  };
+  document.querySelectorAll('.lookbook[data-imgs]').forEach(sec=>{
+    if(sec.classList.contains('hero')&&phoneMQ.matches){                      // téléphone : photo fixe, pas de slider
+      const later=e=>{if(!e.matches){phoneMQ.removeEventListener('change',later);initSlider(sec)}}; phoneMQ.addEventListener('change',later); return }
+    initSlider(sec);
   });
 
   /* ===== Transition : mouvements liés au défilement (transform uniquement, sans lecture de mise en page) ===== */
