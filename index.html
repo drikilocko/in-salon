@@ -746,6 +746,15 @@
   .tail .infos,.tail .poster{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.45)}
   .tail .poster .p-small{color:#f1ede8}
   .tail .p-box{background:rgba(7,7,7,.35)}
+
+  /* Réalisations : espacements fins (entre les cartes et sur les côtés) */
+  .works{padding-left:6px;padding-right:6px}
+  .works .works-grid{gap:4px;max-width:none;margin-top:1.2rem}
+  .works .work{border-radius:0;box-shadow:none}
+  @media (max-width:900px){
+    .works .works-grid{gap:3px}
+    .works .tabs{margin-left:-6px;margin-right:-6px;padding-left:12px;padding-right:12px}
+  }
 </style>
 <script src="js/lenis.min.js" defer></script>
 </head>
