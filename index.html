@@ -599,7 +599,7 @@
   .socials svg{width:16px;height:16px}
 
   /* ===== Section 2 : présentation + booking policy (posée sur l'ombre noire de l'accueil) ===== */
-  .intro{position:relative;z-index:3;background:var(--black);padding:6rem 6vw 7rem}
+  .intro{position:relative;z-index:3;background:var(--black);padding:6rem 6vw 7rem;min-height:38vh}
   .intro-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem 4.5rem;align-items:center}
   .intro-text{text-align:center;grid-column:1/-1}
   .intro-text h2{font-family:'Italiana',serif;font-size:clamp(2.8rem,5.2vw,4.4rem);line-height:1.02;letter-spacing:.05em;color:#ece6de;font-weight:400}
@@ -705,7 +705,7 @@
   .tail-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;display:block}
   .tail-bg .blur{transform:scale(1.06)}
   .tail-bg .sharp{opacity:var(--p);will-change:opacity}
-  .tail-bg::after{content:"";position:absolute;inset:0;background:#070707;opacity:calc(.92 - var(--p) * .7)}   /* presque noir en haut → clair vers le footer */
+  .tail-bg::after{content:"";position:absolute;inset:0;background:#070707;opacity:calc(.94 - var(--p) * .58)}   /* presque noir en haut → clair vers le footer */
   .tail-content{position:relative;z-index:1}
   .tail .infos{background:transparent}
   .tail .infos-photo{display:none}
@@ -730,6 +730,13 @@
   .work .play{background:rgba(20,16,14,.42)}
   .work .play::before{animation:none;opacity:0}
   .work:hover .play::before,.work:focus-visible .play::before{animation:pulse 2.4s ease-out infinite}
+
+  [hidden]{display:none!important}   /* un élément masqué reste masqué, quel que soit son display */
+  /* Booking now : contraste renforcé pour que les textes se lisent sur la photo */
+  .tail .poster{background:rgba(7,7,7,.42)}
+  .tail .infos,.tail .poster{text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.45)}
+  .tail .poster .p-small{color:#f1ede8}
+  .tail .p-box{background:rgba(7,7,7,.35)}
 </style>
 <script src="js/lenis.min.js" defer></script>
 </head>
@@ -748,7 +755,6 @@
   <a href="#" class="mono"><span class="oval">IS</span><span class="name">IN SALON</span></a>
   <nav>
     <a href="#paiement" data-i18n="nav.pay">Paiement</a>
-    <a href="#tarifs" data-i18n="nav.prices">Tarifs</a>
     <a href="#realisations" data-i18n="nav.work">Réalisations</a>
     <a href="#booking">Contact</a>
   </nav>
@@ -779,7 +785,7 @@
 
 <!-- Présentation + Booking policy -->
 <section class="intro" id="studio">
-  <div class="intro-grid">
+  <div class="intro-grid" hidden>
     <div class="intro-text reveal">
       <h2>IN SALON<br>BEAUTY</h2>
       <span class="role">The hair studio</span>
@@ -823,7 +829,7 @@
 </section>
 
 <!-- Tarifs : "PRICE list" en accordéon (le fond change selon la catégorie ouverte) -->
-<section class="pricelist" id="tarifs">
+<section class="pricelist" id="tarifs" hidden>
   <div class="pl-pin">
     <div class="pl-bgs">
       <div class="pl-bg is-active" data-bg="img/braids4.webp?v=2" style="background-position:50% 51%"></div>
@@ -1063,7 +1069,7 @@
       <a href="#rdv" class="btn gold-btn ft-cta" data-i18n="ft.cta">Réserver un rendez-vous</a>
       <div class="ft-cols">
         <div><h5 data-i18n="ft.h1">Menu</h5>
-          <a href="#realisations" data-i18n="nav.work">Réalisations</a><a href="#tarifs" data-i18n="nav.prices">Tarifs</a><a href="#rdv" data-i18n="nav.rdv">Rendez-vous</a><a href="#paiement" data-i18n="nav.pay">Paiement</a></div>
+          <a href="#realisations" data-i18n="nav.work">Réalisations</a><a href="#rdv" data-i18n="nav.rdv">Rendez-vous</a><a href="#paiement" data-i18n="nav.pay">Paiement</a></div>
         <div><h5>Contact</h5>
           <a href="#"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>+00 000 00 00 00</a><a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg>@insalon</a><a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z"/></svg>insalon.com</a></div>
         <div><h5 data-i18n="ft.h3">Infos</h5>
