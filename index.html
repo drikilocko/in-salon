@@ -6,9 +6,8 @@
 <meta name="theme-color" content="#070707">
 <title>In Salon — Beauty Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23070707%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-size=%2228%22 fill=%22%23e6cf9f%22 text-anchor=%22middle%22%3EIS%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/braids1.webp?v=2" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/braids1-m.webp?v=2" media="(max-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/braids3.webp?v=2" media="(min-width:901px)">
+<link rel="preload" as="image" href="img/footer.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/footer-m.webp" media="(max-width:900px)" fetchpriority="high">
 <style>
   /* polices hébergées sur le site (caractères latins), affichage immédiat avec police de secours */
   @font-face {
@@ -355,8 +354,12 @@
   .lb-layer{position:absolute;inset:0;overflow:hidden;will-change:transform;backface-visibility:hidden}
   .lb-layer img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;will-change:transform}
   .lb-panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,7,.35),transparent 22%,transparent 62%,rgba(7,7,7,.7))}
-  .hero .lb-panel::after{background:linear-gradient(180deg,rgba(7,7,7,.3),transparent 18%)}
-  @media (min-width:901px){ .hero .lb-panel::after{background:linear-gradient(180deg,rgba(7,7,7,.72) 0%,rgba(7,7,7,.38) 9%,rgba(7,7,7,.1) 18%,transparent 28%)} }   /* grand écran : le menu reste lisible sur les photos claires */
+  .hero{display:block}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;display:block}
+  /* haut : ombre douce pour que le menu reste lisible */
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,7,7,.7) 0%,rgba(7,7,7,.35) 35%,transparent 100%)}
+  @media (max-width:900px){ .hero-photo{object-position:50% 50%} }   /* grand écran : le menu reste lisible sur les photos claires */
   .hero::after{display:none}
   /* l'accueil reste collé ; la section 2 glisse par-dessus avec son ombre attachée à son bord haut */
   .hero.lookbook{position:sticky;top:0;z-index:0}
@@ -364,6 +367,8 @@
   .hero.lookbook{transform:scale(calc(1 - var(--hp,0) * .09));transform-origin:50% 38%;border-radius:calc(var(--hp,0) * 28px);will-change:transform}
   .hero-dim{position:absolute;inset:0;z-index:5;background:#050505;opacity:calc(var(--hp,0) * .78);pointer-events:none}
   .intro{border-radius:28px 28px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.55)}
+  .intro::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:42vh;pointer-events:none;
+    background:linear-gradient(180deg,rgba(7,7,7,0) 0%,rgba(7,7,7,.28) 35%,rgba(7,7,7,.7) 72%,rgba(7,7,7,.92) 100%)}
   .lb-cap{position:absolute;left:5vw;bottom:2.6rem;z-index:3;pointer-events:none}
   .lb-cap .eyebrow{display:block;font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold-l)}
   .lb-cap .big{display:block;font-family:'Italiana',serif;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1;letter-spacing:.06em;margin-top:.5rem}
@@ -765,10 +770,8 @@
 </header>
 
 <div class="hero-wrap">
-<section class="hero lookbook" aria-roledescription="carrousel" aria-label="In Salon" data-imgs="img/braids1.webp?v=2,img/braids2.webp?v=2,img/braids3.webp?v=2,img/braids4.webp?v=2">
-  <div class="lb-panel p1"></div>
-  <div class="lb-panel p2"></div>
-  <div class="lb-meta" aria-hidden="true"><span><span class="cur">01</span> / <span class="tot">04</span></span><span class="lb-bar"><i></i></span></div>
+<section class="hero lookbook" aria-label="In Salon">
+  <img class="hero-photo" src="img/footer.webp" srcset="img/footer-m.webp 700w, img/footer.webp 1100w" sizes="100vw" alt="In Salon — beauté" fetchpriority="high" decoding="async" width="1100" height="1555">
   <div class="hero-dim" aria-hidden="true"></div>
   <!-- Texte de l'accueil retiré pour le moment :
   <div class="hero-content">
@@ -1740,6 +1743,15 @@
     }
     items.forEach((it,k)=>it.querySelector('.pl-head').onclick=()=>{if(!it.classList.contains('is-open')) open(k)});
     addEventListener('langchange',()=>{const k=items.findIndex(it=>it.classList.contains('is-open'));lab.textContent=items[k].querySelector('.t').textContent.split(' ')[0]});
+  })();
+
+  /* ===== Accueil : la photo recule quand la section 2 monte ===== */
+  (()=>{
+    const hero=document.querySelector('.hero'), intro=document.querySelector('.intro'); if(!hero||!intro) return; let lastHp=-1;
+    SE.track('intro',intro);
+    SE.on(st=>{ if(!st.geo.intro) return;
+      const t=st.geo.intro.top-st.y, hp=Math.round(Math.min(1,Math.max(0,1-t/st.vh))*500)/500;
+      if(hp!==lastHp){lastHp=hp;hero.style.setProperty('--hp',hp)} });
   })();
 
   /* ===== Sliders (accueil + lookbook) : rideau haut→bas (gauche) et bas→haut (droite), toutes les 5 s =====
